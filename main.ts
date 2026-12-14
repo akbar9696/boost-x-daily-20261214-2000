@@ -36,6 +36,9 @@ if (cleaned.length === 0 || cleaned.length > 4) {
 if (accounts.size !== 1) {
   throw new Error(`all posts must come from one account, saw ${[...accounts].join(", ")}`);
 }
+if (accounts.has("makefunai")) {
+  throw new Error("posts must not come from @makefunai itself");
+}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "posts.json"), JSON.stringify({ posts: cleaned }, null, 2) + "\n");
